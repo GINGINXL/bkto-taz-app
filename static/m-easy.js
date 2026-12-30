@@ -9,7 +9,7 @@ async function check(s){s=(s||'').trim();if(!s)return;ER='';R=Q=null;if(!/https?
  try{const a=await askCheck({url:U},q=>{if(id==RUN&&!Q){Q=q;if(view=='chk')draw()}});if(id!=RUN)return;R=a;try{localStorage.tazrec=JSON.stringify([{u:a.u,zh:a.ok?a.zh:a.ttl.slice(0,20),h:a.h,v:a.v},...REC().filter(x=>x.u!=a.u)].slice(0,5))}catch(_){}}
  catch(x){if(id!=RUN)return;ER=x.message}BUSY=0;if(view=='chk')draw()}
 const kv=(a,b,s='')=>`<div><span>${a}</span><b>${b}</b>${s?`<small>${s}</small>`:''}</div>`,price=x=>x.isjp?`${Y(x.y)}（${N(x.bn)}）`:N(x.p),pw=(n,l)=>`${n>0?'賺':'賠'} ${N(Math.abs(n))}（${P(n/l)}）`;
-const ebk=z=>z?kv('eBay 成交',N(z.p),`PSA 10，35 天 ${z.n} 筆`+(z.use?'':'，沒算進市場價')):'';
+const ebk=z=>z?.no?kv('eBay 成交','查不到',z.no):z?kv('eBay 成交',N(z.p),`PSA 10，35 天 ${z.n} 筆`+(z.use?'':'，沒算進市場價')):'';
 function result(){const x=R||Q;if(!x)return BUSY?'<p class="why2" aria-live="polite">正在打開商品頁…</p>':'';
  const pic=`<img class="bg2" alt="" referrerpolicy="no-referrer" src="${e((R?.ci&&!x.isjp?R.ci:x.im)||'static/noimg.svg')}">`,V2={yes:'yes',no:'no'}[R?.v]||'mid';
  if(!R)return `<div class="rs"><div class="tp">${pic}<div><div class="an2 wait">查詢中…</div><p class="s">${e(x.ttl)}</p></div></div><div class="kv">${kv('賣場標價',price(x),x.gone?'已經賣掉了':x.bid?'競標中':'')}${kv('全部付完',N(x.land),x.isjp?'含代標、運費、稅':'含運費')}</div><p class="s">正在查台灣和日本的市場價，通常 10～60 秒。</p></div>`;
@@ -19,7 +19,7 @@ function result(){const x=R||Q;if(!x)return BUSY?'<p class="why2" aria-live="pol
 <div class="kv">${kv('全部付完',N(R.land),'標價 '+price(R))}${R.rm?kv('市場價',R2(R.rl,R.rh),'中間 '+N(R.rm)+(R.rn<2?'，台灣資料少':'')):kv('市場價','查不到')}${ebk(R.eb)}${low?kv(R.isjp?'等日本降到':'殺價殺到',R.isjp?Y(R.goal):N(R.goal),R.goalok?'到這個價才划算':'賣出證據還太少'):''}${kv('賣家風險','低中高'[R.rk],e(R.rw.split('；')[0]))}</div>
 ${R.alt?`<p class="tip">${R.isjp?`日本有更便宜的：${lk(R.alt.u,'ul',Y(R.alt.y))}`:`從日本買，全部付完約 ${lk(R.alt.u,'ul',N(R.alt.land))}`}</p>`:''}<p class="s ax2">${aux(R)}</p>
 <div class="bts"><button class="on" data-ez="fee">錢怎麼算的</button>${lk(R.u,'','回賣場看')}</div></div>`}
-const aux=x=>`急著脫手的參考：${x.lo?'現在最低有人掛 '+N(x.lo):'台灣現在沒人在賣'}，${x.b?'卡購購收 '+N(x.b):'卡購購沒收這張'}${x.sn!=null&&x.land?`，現在送去${x.sn>0?'賺':'賠'} ${N(Math.abs(x.sn))}（${P(x.sn/x.land)}）`:''}。`;
+const aux=x=>`急著脫手的參考：${x.lo?'現在最低有人掛 '+N(x.lo):'台灣現在沒人在賣'}，${x.b?'卡購購收 '+N(x.b):'卡購購沒收這張'}${x.shn!=null&&x.land?`，現在送去${x.shn>0?'賺':'賠'} ${N(Math.abs(x.shn))}（${P(x.shn/x.land)}）`:''}。`;
 function feeSh(){const w=R.best;if(!w)return '';return `<div class="sh"><h2>錢怎麼算的<button data-x aria-label="關閉">✕</button></h2><table class="fee"><tr><td>${w.k=='shop'?'卡購購收購價':'市場中間價'}<small>${w.k=='shop'?'公開價，要驗過實卡':'區間 '+R2(R.rl,R.rh)}</small><td>${N(w.v)}</tr><tr><td>賣場標價<small>${R.isjp?Y(R.y):''}</small><td>−${N(R.isjp?R.bn:R.p)}</tr>${w.fl.map(f=>`<tr><td>${e(f[0])}<small>${e(f[1])}</small><td>${f[2]?'−':''}${N(f[2])}</tr>`).join('')}<tr class="sum"><td>${w.net>0?'可以賺':'會賠'}<td class="${cl(w.net)}">${w.net>0?'+':'−'}${N(Math.abs(w.net))}<small>${P(w.net/R.land)}</small></tr></table>${R.rm?`<p class="fnote">賣到低的 ${N(R.rl)}：${pw(R.nlo,R.land)}。賣到高的 ${N(R.rh)}：${pw(R.nhi,R.land)}。</p>`:''}<p class="fnote">市場價有一半看 eBay 近 35 天 PSA 10 真的賣掉的價（至少 5 筆才算），另一半看台灣賣出過的、現在掛的（打九折）和日本成交，去掉離譜的，取中間那一段。最低價和卡購購不算。eBay 成交：Prices by PokeInvest。${e(R.ev.tx)}。</p><p class="fnote">賣家：${e(R.rw)}。</p></div>`}
 const gap=c=>c.goal?1-c.goal/c.buy:9;
 function order(){const {g,r}=Deck.sfOrder(SF2);return[...g,...r.filter(c=>c.buy).sort((a,b)=>gap(a)-gap(b))]}
