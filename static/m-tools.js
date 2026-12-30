@@ -5,7 +5,7 @@ const PF={yahoo:['Yahoo 拍賣',.0299,1047,.015],ruten:['露天',.03,400,.015],s
 const st={qq:'',qk:'',qg:'psa10',qa:'',qx:60,bud:5000,ff:'',fk:''},nk=s=>String(s||'').replace(/[\s/-]/g,'').toLowerCase(),d10=n=>Math.max(0,Math.floor(n/10)*10);
 /* ---------- 找卡 ---------- */
 let PC=null,PK='';
-function pool(x){const k=(x.TW?.at||0)+'|'+(x.SF?.at||0);if(PC&&PK==k)return PC;PK=k;const S=(x.SF?.cards||[]).filter(c=>c.ok),b=new Set(S.map(c=>c.bu).filter(Boolean));
+function pool(x){const k=(x.TW?.at||0)+'|'+(x.SF?.at||0);if(PC&&PK==k)return PC;PK=k;const S=(x.SF?.cards||[]).filter(c=>c.ok||c.w),b=new Set(S.map(c=>c.bu).filter(Boolean));
  return PC=[...S.map(c=>({k:'sf|'+c.num+'|'+c.zh,n:c.zh,num:c.num,l:'ja',im:c.im,b:c.b,bu:c.bu,sf:c,ja:c.ja,a:[]})),...(x.TW?.cards||[]).filter(c=>!c.bu||!b.has(c.bu))]}
 const get=(x,k)=>pool(x).find(c=>c.k==k),TL=c=>Deck.TL[c.l]||'';
 const find=(x,q)=>{const w=q.trim().split(/\s+/).filter(Boolean).map(nk);return w.length?pool(x).filter(c=>w.every(z=>/^\d{1,3}$/.test(z)?Deck.hasNum(c.num,z)||nk(c.n).includes(z):[c.n,c.num,c.set,c.r,c.ja].map(nk).join('|').includes(z))).slice(0,8):[]};
