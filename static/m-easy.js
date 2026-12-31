@@ -22,7 +22,16 @@ function feeSh(){const w=R.best;if(!w)return '';return `<div class="sh"><h2>錢�
 const gap=c=>c.goal?1-c.goal/c.buy:9;
 function order(){const {g,r}=Deck.sfOrder(SF2);return[...g,...r.filter(c=>c.buy).sort((a,b)=>gap(a)-gap(b))]}
 const page=(h,s='')=>{const a=X.querySelector('.al');if(a)top_=a.scrollTop;const cx=X.querySelector('.ch')?.scrollLeft||0;X.innerHTML=warn()+hd1()+`<div class="sbs">${sw()}</div><div class="al">${h}</div>`+s;X.querySelector('.al').scrollTop=top_;const q=X.querySelector('.ch');if(q)q.scrollLeft=cx};
-function home(){const L=SF2&&order(),n=L?.filter(Deck.sfGood).length,rec=REC();
+/* 首頁：記分板、貼網址、驗卡、快結標的拍賣。查詢中或有結果時用 home1 */
+function home(){if(BUSY||R||Q)return home1();if(!TA)loadTa();const rec=REC();
+  const n = SF2 ? SF2.cards.filter(Deck.sfGood).length : '…', L = (TA?.items || []).filter(x => x.end > now()).sort((a, b) => a.end - b.end);
+  const y=X.querySelector('.al')?.scrollTop||0;X.innerHTML = warn() + hd1() + `<div class="al"><div class="nhm"><div class="bd"><button data-vw="show"><b class="nu">${n}</b>今天可以買</button><button data-vw="twa"><b class="nu">${TA ? L.length : '…'}</b>台灣拍賣中</button><button data-vw="all"><b class="nu">${D.cards.length}</b>追蹤的卡</button></div>
+<h1>這張能不能買？</h1><form id="ezf"><textarea id="ezu" rows="2" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="商品網址或卡名" placeholder="貼商品網址，或打卡名、卡號">${e(U)}</textarea><button class="paste">查給我看</button></form>${ER?`<p class="tw" role="alert">${e(ER)}</p>`:''}
+<button class="sc" data-vw="grade"><img alt="" src="static/m-taz-card.webp"><span><b>拍卡驗卡</b><small>看真假、估分數<br>查 PSA 10 行情和張數</small></span><svg viewBox="0 0 12 20"><path d="M2 2l8 8-8 8"/></svg></button>
+<div class="duo"><button data-vw="quick"><b>有人要賣我卡</b><small>最多出多少</small></button><button data-vw="tw"><b>台灣流通</b><small>誰在收、誰在賣</small></button></div>
+${L.length ? `<h2>快結標的台灣拍賣<button data-vw="twa">全部 ${L.length} 件</button></h2><div class="lot">${L.slice(0, 3).map(x => `<button data-vw="twa"><img alt="" referrerpolicy="no-referrer" src="${e(x.im || 'static/noimg.svg')}"><span>${e(x.t)}</span><em><b class="nu">${Deck.N(x.p)}</b><small class="${x.end - now() < 10800 ? 'soon' : ''}">${left(new Date(x.end * 1e3).toISOString())}</small></em></button>`).join('')}</div>` : ''}${rec.length?`<h2>剛剛查過</h2><div class="lot rcs">${rec.map((r,i)=>`<button class="rc" data-rc="${i}"><b>${e(r.zh)}</b><span class="${r.v=='yes'?'up':r.v=='no'?'dn':'s'}">${e(r.h)}</span></button>`).join('')}</div>`:''}</div></div>`;X.querySelector('.al').scrollTop=y;
+}
+function home1(){const L=SF2&&order(),n=L?.filter(Deck.sfGood).length,rec=REC();
  page(`<div class="hm"><h1>看到想買的，貼上來</h1><form id="ezf"><textarea id="ezu" rows="2" autocomplete="off" spellcheck="false" enterkeyhint="go" aria-label="商品網址或卡名" placeholder="貼商品網址，或打卡名、卡號">${e(U)}</textarea><button class="paste" ${BUSY?'disabled':''}>${BUSY?'查詢中…':'能不能買？'}</button></form>${ER?`<p class="tw" role="alert">${e(ER)}</p>`:''}${result()||`<div class="dr"><button data-vw="show" style="background:#8c1f33"><small>今天可以買的</small><b>${n==null?'…':n+' 張'}</b><span>${n?'看是哪幾張':L?.length?'最接近：'+e(nm(L[0].zh)):'看清單'} ›</span></button><button data-vw="quick" style="background:#ffd166;color:#1d1a2b"><small>有人要賣我卡</small><b>最多出多少</b><span>打卡號就知道 ›</span></button><button data-vw="sell" style="background:#16305c"><small>我要賣卡</small><b>賣去哪、掛多少</b><span>找地方賣 ›</span></button></div><p class="s" style="margin-top:14px">看得懂 Yahoo!フリマ、Yahoo!オークション、magi、台灣 Yahoo 拍賣、露天。只會算日版 PSA 10。</p>`}${rec.length&&!BUSY?`<h2>剛剛查過</h2>${rec.map((r,i)=>`<button class="rc" data-rc="${i}"><b>${e(r.zh)}</b><span class="${r.v=='yes'?'up':r.v=='no'?'dn':'s'}">${e(r.h)}</span></button>`).join('')}`:''}</div>`,sh=='fee'&&R?.ok?feeSh():'')}
 function show(){if(!SF2)return page('<p class="msg">讀取中…</p>');const L=order(),i=DET?L.findIndex(c=>c.num==PI):-1;if(i>=0)return det(L[i]);
  const g=L.filter(Deck.sfGood),r=L.filter(c=>!Deck.sfGood(c)),G=[['可以買',g,'賺得夠，也賣得掉'],['快了',r.filter(c=>gap(c)<.2),'日本再降一點就行'],['再等等',r.filter(c=>gap(c)>=.2&&gap(c)<.45),''],['還很遠',r.filter(c=>gap(c)>=.45),'']];
@@ -38,4 +47,4 @@ document.addEventListener('paste',v=>{if(v.target.id=='ezu')setTimeout(()=>{if(/
 function click(t){const h=k=>t.closest(`[data-${k}]`)?.dataset[k];let z;if(h('ez')=='fee'){sh='fee';draw();return true}
  if((z=h('dt'))!==undefined){DET=z?1:0;if(z)PI=z;top_=0;X.querySelector('.al').scrollTop=0;Slab.reset();draw();return true}
  if((z=h('rc'))!==undefined){top_=0;X.querySelector('.al').scrollTop=0;check(REC()[z]?.u);return true}return false}
-return{home,show,click,leave(){DET=0},busy:()=>BUSY}})();
+return{home,show,click,leave(){DET=0},clear(){if(!BUSY){R=Q=null;ER=U=''}},busy:()=>BUSY}})();
