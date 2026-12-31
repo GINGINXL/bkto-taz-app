@@ -1,5 +1,5 @@
 /* 撿漏分區，規則同 aucid.zone()：1 撿漏 2 先盯著 3 沒比較便宜或行情不夠準 4 查不到行情 */
-const auZ=(x,t)=>!x.mk?4:!x.cf||x.sv<=0?3:x.end&&x.end-t<=10800&&x.sv<.5*x.mk?1:2,auS=(L,t)=>L.map(x=>[auZ(x,t),x]).sort((a,b)=>a[0]-b[0]||(a[0]<3?b[1].sv-a[1].sv:0)||(a[1].end||9e9)-(b[1].end||9e9)).map(z=>z[1]);
+const auZ=(x,t)=>!x.mk?4:!x.cf||x.sv<=0||x.rs?3:x.end&&x.end-t<=10800&&x.sv<.5*x.mk?1:2,auS=(L,t)=>L.map(x=>[auZ(x,t),x]).sort((a,b)=>a[0]-b[0]||(a[0]<3?b[1].sv-a[1].sv:0)||(a[1].end||9e9)-(b[1].end||9e9)).map(z=>z[1]);
 const auT={1:['撿漏','3 小時內結標，加運費還低於行情'],2:['先盯著','現在低於行情，但結標前可能再往上喊'],3:['沒比較便宜，或行情不夠準',''],4:['查不到行情','沒辦法對比，先不要追']};
 /* 手機版簡單版：貼上就知道、今天清單、你付你收。沿用 m.html 的全域（X,e,D,SF2,sw,warn,hd1,Slab,fit,lk,sh…）。
    查網址與查市場價走 askCheck()（m.html；外網版由 publish.py 換成通道位址）。手機不能記帳、不能設目標價。 */
