@@ -1,0 +1,37 @@
+/* 手機雷達夜場版：背景同驗卡，讀字的內容放米白卡片 */
+html,body{background:#0a0f1c}
+#ap{position:relative;background:none;isolation:isolate}
+#ap:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#0a0f1c33,#0a0f1cb3 48%,#0a0f1cf2 82%),url(m-stadium.webp) 50% 0/auto 100% no-repeat #0a0f1c}
+.top1{color:#fff6e4;padding:2px 16px 8px}.top1 img{height:48px;border-radius:0}.top1 .s{color:#d9d2c3}
+.sbs .ch button,.lh .ch button{background:#0d1c38e0;color:#f5ecd9;border:1px solid #4a5d86}.sbs .ch .on,.lh .ch .on{background:#f5ecd9!important;color:#12264a!important;border-color:#f5ecd9;font-weight:600}
+.lh input{background:#fffaf0;color:#12264a;border-color:#d9b36c}
+/* 內頁：整塊米白紙，四周露出球場 */
+.al{background:#fbf5e9;margin:8px 10px 0;border-radius:16px 16px 0 0;border-top:3px solid #d9b36c}
+.al:has(.nhm){background:none;border:0;margin:0;border-radius:0}
+.hm.sp .box{border-radius:14px;overflow:hidden;background:linear-gradient(#0a0f1c40,#0a0f1c99),url(m-stadium.webp) 50% 18%/cover}
+/* 賣卡：卡殼站在球場上 */
+.al:has(>.sp:not(.hm)){background:none;border:0}.sp:not(.hm){padding:0 0 24px;background:linear-gradient(#0000 270px,#fbf5e9 270px)}.sp:not(.hm)>*:not(.box):not(.shf){margin-left:16px;margin-right:16px}.sp:not(.hm) .shf{margin:0}
+/* 底部選單 */
+#nb{background:#0d1c38;border-top:2px solid #d9b36c;padding:0 6px env(safe-area-inset-bottom)}
+#nb button{height:64px;border:0;color:#c3cadb;font-size:14px;display:grid;justify-items:center;align-content:center;gap:3px}#nb svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#nb .on{color:#ffd98a;font-weight:600}#nb .scan{color:#fff}#nb .scan svg{background:#b3262e;border-radius:9px;padding:4px;width:34px;height:31px;margin-bottom:-1px}
+/* 首頁 */
+.nhm{padding:2px 16px 28px;color:#fff6e4}
+.bd{display:grid;grid-template-columns:repeat(3,1fr);background:#0d1c38f2;border:2px solid #d9b36c;border-radius:12px;overflow:hidden}
+.bd button{padding:11px 4px 10px;text-align:center;color:#f5ecd9;border-left:1px solid #3a4d75;font-size:14px}.bd button:first-child{border:0}.bd b{display:block;font-size:36px;line-height:1.1;color:#ffd98a}
+.nhm h1{font-size:28px;margin:20px 0 10px}
+.nhm #ezf{border:0;padding:7px;border-radius:14px;background:#fffaf0}
+.sc{display:flex;align-items:center;gap:16px;width:100%;margin-top:14px;padding:12px 16px 12px 12px;text-align:left;border-radius:14px;background:#fffaf0;color:#12264a}.sc img{width:72px;height:101px;object-fit:cover;border-radius:6px;border:3px solid #f5ecd9;box-shadow:0 5px 10px #0005;transform:rotate(-3deg)}.sc b{display:block;font-size:22px;line-height:1.3}.sc small{display:block;font-size:15px;line-height:1.5;color:#4a556e}.sc svg{flex:none;margin-left:auto;width:22px;fill:none;stroke:#b3262e;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.duo button{padding:14px;border-radius:14px;text-align:left;background:#0d1c38e6;border:1px solid #4a5d86;color:#fff6e4}.duo b{display:block;font-size:18px}.duo small{font-size:14px;color:#d9d2c3}
+.nhm h2{display:flex;justify-content:space-between;align-items:baseline;font-size:19px;margin:22px 0 8px}.nhm h2 button{font-size:15px;color:#ffd98a;padding:8px 0 8px 16px}
+.lot{background:#fffaf0;color:#12264a;border-radius:14px;overflow:hidden}.lot button{display:grid;grid-template-columns:50px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;padding:10px 12px;text-align:left;border-top:1px solid #e4d8c2}.lot button:first-child{border:0}.lot img{width:50px;height:70px;object-fit:cover;border-radius:4px;background:#e5d9c4}.lot span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.4}.lot em{font-style:normal;text-align:right;white-space:nowrap}.lot em b{display:block;font-size:19px}.lot em small{font-size:13.5px;color:#56617a}.lot em .soon{color:#a3262e;font-weight:600}
+.al>p.s:first-child{padding-top:12px!important}
+.rcs .rc{display:flex;justify-content:space-between;padding:13px 14px;font-size:16px}.al .hm{padding-top:14px}.al .hm h1:first-child{margin-top:0}
+/* 臉書社團 */
+.fbj{display:block;width:calc(100% - 32px);margin:12px 16px 4px;min-height:48px;border-radius:11px;background:#12264a;color:#fff8ea;font-weight:600;font-size:16px}
+.fbs{padding:20px 16px 28px}.fbs h2{font-size:19px;margin-bottom:4px}.fbs .s{line-height:1.6}.fb{border-top:1px solid #d8cbb4;padding:13px 0;margin-top:12px}.fb+.fb{margin-top:0}.fb b{display:block;font-size:16.5px;line-height:1.4}.fb small{display:block;font-size:14px;color:#56617a}.fb p{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.fb a{display:grid;place-content:center;min-height:44px;border:1.5px solid #12264a;border-radius:10px;font-weight:600;font-size:15.5px}
+.al .fbs h2{padding:0;margin:0 0 4px}
+/* 直接放在球場上的字要用亮色 */
+#x>.msg{color:#fff6e4}#x>.msg button{border-color:#d9b36c;background:#0d1c38e0}
+#x>.hd{color:#fff6e4;padding:6px 18px}#x>.hd .s,#x>.hd .v u{color:#d9d2c3}#x>.hd .up,#x>.hd .up b{color:#8fe3b4}#x>.hd .dn,#x>.hd .dn b{color:#ffb3a6}
+#x>.two>div{background:#fbf5e9}#x>.why,#x>.ft2{background:#fbf5e9}#x>.ft2{border-top:1px solid #e4d8c2}
