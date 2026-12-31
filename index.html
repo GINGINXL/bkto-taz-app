@@ -44,10 +44,11 @@ let SF2=null,SFK='';async function loadSf(){try{const a=await pull('self');if(a?
 let LG=null;async function loadLg(){return;try{const a=await pull('ledger');if(a){LG=a.items?a:{items:[]};if(view=='mine'&&!sh)draw()}}catch(_){}}
 const TV={quick:'急售試算',plan:'預算和合寄',mine:'我的卡'},ctx=()=>({D,TW,SF:SF2,LG,ro:true});let CY=null;
 function drawTool(){const a=X.querySelector('.al');if(a)top_=a.scrollTop;if(!TW)loadTw();if(!SF2)loadSf();if(!LG)loadLg();const cx=X.querySelector('.ch')?.scrollLeft||0;X.innerHTML=warn()+`<div class="lh">${sw()}</div><div class="al"><div class="tool">${Tools[view](ctx())}</div></div>`+(sh=='c'&&CY?`<div class="sh"><h2>刊登文案<button data-x aria-label="關閉">✕</button></h2>${Tools.copyHtml(CY)}</div>`:'');X.querySelector('.al').scrollTop=top_;const cq=X.querySelector('.ch');if(cq)cq.scrollLeft=cx}
-const GR={chk:['查一張',[['chk','貼上就知道'],['quick','有人要賣我卡'],['tw','台灣流通'],['all','追蹤名單']]],today:['今天',[['show','日本買台灣賣'],['card','直接轉賣'],['twa','台灣拍賣'],['auc','日本拍賣'],['plan','預算和合寄']]],sell:['我要賣卡',[['sell','賣去哪']]]},LV={};
+const GR={chk:['查一張',[['chk','貼上就知道'],['grade','驗卡'],['quick','有人要賣我卡'],['tw','台灣流通'],['all','追蹤名單']]],today:['今天',[['show','日本買台灣賣'],['card','直接轉賣'],['twa','台灣拍賣'],['auc','日本拍賣'],['plan','預算和合寄']]],sell:['我要賣卡',[['sell','賣去哪']]]},LV={};
 const grp=()=>view=='card'&&pool=='all'?'chk':Object.keys(GR).find(k=>GR[k][1].some(v=>v[0]==view)),sw=()=>{const g=GR[grp()][1];return g.length>1?`<div class="ch">${g.map(([k,t])=>`<button data-vw="${k}" class="${view==k?'on':''}">${t}</button>`).join('')}</div>`:''};
 const hd1=()=>`<div class="top1"><img alt="" src="static/taozi-icon-192.png"><span>桃子雷達</span><span class="s">${ag(D.now)}更新</span></div>`;
-function go(v){Easy.leave();view=v;sh='';top_=0;if(v=='card')pool='go';LV[grp()]=v;const a=X.querySelector('.al');if(a)a.scrollTop=0;Slab.reset();draw();({mine:loadLg,tw:loadTw,sell:loadSp,show:loadSf,self:loadSf,twa:loadTa}[v]||(()=>{}))()}
+async function goGrade(){await outFind();if(OUTAPI)location.href=OUTAPI+'/grade/?k='+encodeURIComponent(OUTKEY)}
+function go(v){if(v=='grade')return goGrade();Easy.leave();view=v;sh='';top_=0;if(v=='card')pool='go';LV[grp()]=v;const a=X.querySelector('.al');if(a)a.scrollTop=0;Slab.reset();draw();({mine:loadLg,tw:loadTw,sell:loadSp,show:loadSf,self:loadSf,twa:loadTa}[v]||(()=>{}))()}
 const NB=document.getElementById('nb');function navs(){const g=grp();NB.innerHTML=Object.entries(GR).map(([k,v])=>`<button data-n="${k}" class="${k==g?'on':''}" ${k==g?'aria-current="page"':''}>${v[0]}</button>`).join('')}
 NB.addEventListener('click',t=>{const n=t.target.closest('[data-n]')?.dataset.n;if(n&&D){document.activeElement?.blur();go(GR[n][1][0][0])}});
 /* 今天：會轉的卡殼站在架上 */
