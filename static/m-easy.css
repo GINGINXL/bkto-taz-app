@@ -18,3 +18,8 @@ html,body{background:#f6efe2}#ap{background:#f6efe2}body{font-family:"DIN Altern
 .capl{margin-top:20px}.capl td{padding-left:8px}.capl td:first-child{padding-left:0}.capl tr[data-qk]{cursor:pointer}.capl tr[data-qk]:hover td{background:#12264a0d}
 .cap2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0 10px}.cap2 div{border-top:3px solid #12264a;padding-top:8px}.cap2 small{display:block;color:#56617a;font-size:15px}.cap2 b{font-size:25px;line-height:1.25;white-space:nowrap}.cap0{font-size:17px;margin:12px 0;color:#8a5200}.rf{font-size:18px;margin:12px 0 0}.rf b{font-size:25px;margin-right:6px}.rf small{display:block;color:#56617a;font-size:14.5px;line-height:1.5}
 .capl h2{margin:0 0 4px;font-size:18px}
+
+/* 賣出方式、查證書 */
+.smt{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;margin:14px 0 6px;font-size:16px}.smt>span{color:#56617a}.smt .seg button{min-height:40px;padding:7px 14px}
+.cert{display:flex;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-top:22px;max-width:460px}.cert label{flex:1;min-width:170px;font-size:15px;color:#56617a}.cert input{display:block;width:100%;margin-top:4px;font:inherit;font-size:17px;color:#12264a;background:#fffaf0;border:1px solid #a8997e;border-radius:8px;padding:9px 12px;min-height:44px}.cert button{min-height:44px;padding:0 18px;border:2px solid #12264a;border-radius:8px;font-weight:600;color:#12264a;white-space:nowrap}.cert small{flex-basis:100%;color:#56617a;font-size:14px}.cert small:empty{display:none}
+.capl .smt{margin:4px 0 8px}
