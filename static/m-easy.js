@@ -1,5 +1,5 @@
 /* 近 30 天 PSA 10 流通量（flow.py） */
-const flT=(f,N)=>{if(!f)return '';const a=f.j==null?'還沒查到':`${f.je?'約 ':''}${f.j.toLocaleString()} 張${f.jp?`，${N(f.jp)}`:''}`,b=f.e==null?(/次數用完/.test(f.en||'')?'排隊查詢中':'沒有資料'):`${f.e.toLocaleString()} 張${f.ep?`，${N(f.ep)}`:''}`,l={'高':['好賣','up'],'中':['普通',''],'低':[f.full?'難賣':'看到的很少','dn']}[f.lv];
+const flT=(f,N)=>{if(!f)return '';const a=f.j==null?'還沒查到':`${f.je?'約 ':''}${f.j.toLocaleString()} 張${f.jp?`，${N(f.jp)}`:''}`,b=f.e==null?(/次數用完/.test(f.en||'')?'排隊查詢中':'沒有資料'):`${f.e.toLocaleString()} 張${f.ep?`，${N(f.ep)}`:''}${f.el?`（最新成交 ${f.el}）`:''}`,l={'高':['好賣','up'],'中':['普通',''],'低':[f.full?'難賣':'看到的很少','dn']}[f.lv];
 return `<span class="fl"><b class="${l[1]}">近 30 天賣出 ${f.full?'':'至少 '}${f.t.toLocaleString()} 張，${l[0]}</b><br>日本 ${a}<br>eBay ${b}${f.p10!=null?`<br>PSA 10 全世界共 ${f.p10.toLocaleString()} 張`:''}</span>`};
 /* 撿漏分區，規則同 aucid.zone()：1 撿漏 2 先盯著 3 沒比較便宜或行情不夠準 4 查不到行情 */
 const auZ=(x,t)=>!x.mk?4:!x.cf||x.sv<=0||x.rs?3:x.end&&x.end-t<=10800&&x.sv<.5*x.mk?1:2,auS=(L,t)=>L.map(x=>[auZ(x,t),x]).sort((a,b)=>a[0]-b[0]||(a[0]<3?b[1].sv-a[1].sv:0)||(a[1].end||9e9)-(b[1].end||9e9)).map(z=>z[1]);
